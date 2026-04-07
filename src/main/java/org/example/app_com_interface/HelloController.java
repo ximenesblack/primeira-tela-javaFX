@@ -1,14 +1,24 @@
 package org.example.app_com_interface;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.scene.text.Text;
 
 public class HelloController {
     @FXML
-    private Label welcomeText;
+   TextField txtUsuario;
+    @FXML
+   PasswordField pswsenha;
+    @FXML
+    Button btnlogin;
+    @FXML
+    Label labellogin;
 
     @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Bem-vindo a Aplicação JavaFX!");
+    protected void onButtonLoginClick(){
+        labellogin.setText("login realizado com sucesso,bem vindo");
     }
 }
