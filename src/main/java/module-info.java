@@ -3,6 +3,8 @@ module org.example.app_com_interface {
     requires javafx.fxml;
 
     requires org.kordamp.bootstrapfx.core;
+    requires java.sql;
+    requires java.desktop;
 
     opens org.example.app_com_interface to javafx.fxml;
     exports org.example.app_com_interface;
