@@ -1,0 +1,42 @@
+package org.example.app_com_interface;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+
+public class CadastroController {
+    @FXML
+    TextField txtnome;
+    @FXML
+    TextField txtemail;
+    @FXML
+    PasswordField pswsenha;
+    @FXML
+    PasswordField pswconfirme;
+    @FXML
+    Button btnvoltar;
+    @FXML
+    Button btncadastrar;
+
+
+    protected void clickcadastro(){
+        LoginDAO usuario = new LoginDAO();
+        String nomeD = txtnome.getText();
+        String emailD = txtemail.getText();
+        String senhaD = pswsenha.getText();
+        String confirmarD = pswconfirme.getText();
+
+        if (senhaD == confirmarD) {
+            usuario.criar(nomeD,emailD,senhaD);
+        }
+        else {
+            return;
+        }
+    }
+}

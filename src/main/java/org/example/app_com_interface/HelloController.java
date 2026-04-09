@@ -23,7 +23,7 @@ public class HelloController {
         LoginDAO usuario = new LoginDAO();
         String Usuariodigitado = txtUsuario.getText();
         String Senhadigitado = pswsenha.getText();
-        boolean autenticar = usuario.altenticar(Usuariodigitado,Senhadigitado);
+        boolean autenticar = usuario.autenticar(Usuariodigitado,Senhadigitado);
         if (autenticar == true) {
             labellogin.setText("Usuario e senha corretos");
         }
