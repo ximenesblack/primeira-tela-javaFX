@@ -24,7 +24,7 @@ public class CadastroController {
     @FXML
     Button btncadastrar;
 
-
+    @FXML
     protected void clickcadastro(){
         LoginDAO usuario = new LoginDAO();
         String nomeD = txtnome.getText();
@@ -32,11 +32,12 @@ public class CadastroController {
         String senhaD = pswsenha.getText();
         String confirmarD = pswconfirme.getText();
 
-        if (senhaD == confirmarD) {
+        if (senhaD.equals(confirmarD)) {
             usuario.criar(nomeD,emailD,senhaD);
         }
         else {
-            return;
+            IO.println("as senhas não conferem");
         }
     }
+
 }

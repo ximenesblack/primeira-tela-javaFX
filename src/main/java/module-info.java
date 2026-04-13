@@ -5,6 +5,7 @@ module org.example.app_com_interface {
     requires org.kordamp.bootstrapfx.core;
     requires java.sql;
     requires java.desktop;
+    requires atlantafx.base;
 
     opens org.example.app_com_interface to javafx.fxml;
     exports org.example.app_com_interface;

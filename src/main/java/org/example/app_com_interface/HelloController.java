@@ -7,6 +7,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
+import java.io.IOException;
+
 public class HelloController {
     @FXML
    TextField txtUsuario;
@@ -30,5 +32,9 @@ public class HelloController {
         else {
             labellogin.setText("Usuario ou senha incorretos");
         }
+    }
+    @FXML
+    protected void irParaTeladeCadastro() throws IOException {
+        HelloApplication.trocadorDeTelas("cadastro.fxml");
     }
 }
