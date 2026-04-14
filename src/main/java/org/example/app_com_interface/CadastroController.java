@@ -39,5 +39,7 @@ public class CadastroController {
             IO.println("as senhas não conferem");
         }
     }
+    @FXML private TextField estiloField;
+
 
 }

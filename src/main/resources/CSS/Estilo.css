@@ -1,0 +1,30 @@
+.btn-primario {
+    -fxbackground-color:#4f46e5 ;
+    -fx-text-fill: white;
+    -fx-background-radius: 8px;
+    -fx-font-weight: bold;
+}
+.btn-primario:hover{
+    -fx-background-color: #4338ca;
+}
+/* No JavaFX, usamos -fx-prefix */
+.container {
+    -fx-background-color:
+            linear-gradient(to right, #7f00ff, #9032bb),
+            linear-gradient(to bottom, #080402, #0f0c0a, rgba(255,255,255,0) 100%);
+}
+
+.input-neon {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #555555 transparent; /* Apenas linha inferior */
+    -fx-border-width: 0 0 2 0;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #888888;
+    -fx-font-family: "Consolas";
+}
+
+.input-neon:focused {
+    -fx-border-color: transparent transparent #00f2ea transparent;
+    -fx-effect: dropshadow(gaussian, #00f2ea, 10, 0, 0, 1); /* Brilho Neon */
+}
+
