@@ -1,11 +1,13 @@
 package org.example.app_com_interface;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 
@@ -32,6 +34,14 @@ public class CadastroController {
         String senhaD = pswsenha.getText();
         String confirmarD = pswconfirme.getText();
 
+        if (nomeD.isBlank()||senhaD.isBlank()||emailD.isBlank()||confirmarD.isBlank()) {
+            Alert alerta = new Alert(Alert.AlertType.WARNING);
+            alerta.setTitle("campos obrigatorios");
+            alerta.setHeaderText(null);
+            alerta.setContentText("preencha os campos");
+            alerta.showAndWait();
+        }
+
         if (senhaD.equals(confirmarD)) {
             usuario.criar(nomeD,emailD,senhaD);
         }
@@ -41,5 +51,8 @@ public class CadastroController {
     }
     @FXML private TextField estiloField;
 
-
+    @FXML
+    protected void onvoltarclick() throws IOException {
+        HelloApplication.trocadorDeTelas("hello-view.fxml");
+    }
 }

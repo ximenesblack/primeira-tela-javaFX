@@ -10,7 +10,7 @@
 /* No JavaFX, usamos -fx-prefix */
 .container {
     -fx-background-color:
-            linear-gradient(to right, #7f00ff, #9032bb),
+            linear-gradient(to right, #7f00ff, #f09e11),
             linear-gradient(to bottom, #080402, #0f0c0a, rgba(255,255,255,0) 100%);
 }
 
@@ -28,3 +28,27 @@
     -fx-effect: dropshadow(gaussian, #00f2ea, 10, 0, 0, 1); /* Brilho Neon */
 }
 
+/* No JavaFX, as propriedades começam com -fx- */
+
+.hbtn {
+    -fx-display: inline-block; /* Comportamento padrão do Button */
+    -fx-padding: 12px 24px;
+    -fx-text-alignment: center;
+    -fx-border-color: rgb(59, 49, 181);
+    -fx-border-width: 3px;
+    -fx-text-fill: rgb(0, 0, 0);
+    -fx-background-color: transparent;
+}
+
+.hpill {
+    -fx-background-radius: 50;
+    -fx-border-radius: 50;
+}
+
+/* Simulação do efeito hb-fill-top-bg */
+.hb-fill-top-bg:hover {
+    -fx-background-color: rgb(59, 49, 181);
+    -fx-text-fill: rgb(255, 255, 255);
+    /* O JavaFX não suporta transições suaves de background nativamente via CSS
+       sem o uso de bibliotecas como JFoenix ou KeyFrames via código Java. */
+}

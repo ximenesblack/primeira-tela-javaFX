@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.*?>
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
@@ -8,15 +9,25 @@
    <bottom>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="btnvoltar" mnemonicParsing="false" styleClass="btn-primario" text="voltar">
+            <Button fx:id="btnvoltar" mnemonicParsing="false" onAction="#onvoltarclick" text="voltar">
                <HBox.margin>
                   <Insets bottom="10.0" left="150.0" right="55.0" top="19.0" />
                </HBox.margin>
+               <styleClass>
+                  <String fx:value="hbtn" />
+                  <String fx:value="hpill" />
+                  <String fx:value="hb-fill-top-bg" />
+               </styleClass>
             </Button>
-            <Button fx:id="btncadastrar" mnemonicParsing="false" onAction="#clickcadastro" styleClass="btn-primario" text="cadastrar">
+            <Button fx:id="btncadastrar" mnemonicParsing="false" onAction="#clickcadastro" text="cadastrar">
                <HBox.margin>
                   <Insets left="55.0" right="150.0" top="10.0" />
                </HBox.margin>
+               <styleClass>
+                  <String fx:value="hbtn" />
+                  <String fx:value="hpill" />
+                  <String fx:value="hb-fill-top-bg" />
+               </styleClass>
             </Button>
          </children>
       </HBox>
