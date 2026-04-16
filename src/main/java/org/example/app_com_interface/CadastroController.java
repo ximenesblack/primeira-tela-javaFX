@@ -6,7 +6,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
+import org.mindrot.jbcrypt.BCrypt;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -28,7 +28,7 @@ public class CadastroController {
 
     @FXML
     protected void clickcadastro(){
-        LoginDAO usuario = new LoginDAO();
+        CadastroDAO usuario = new CadastroDAO();
         String nomeD = txtnome.getText();
         String emailD = txtemail.getText();
         String senhaD = pswsenha.getText();
@@ -40,14 +40,21 @@ public class CadastroController {
             alerta.setHeaderText(null);
             alerta.setContentText("preencha os campos");
             alerta.showAndWait();
+            return;
         }
 
-        if (senhaD.equals(confirmarD)) {
-            usuario.criar(nomeD,emailD,senhaD);
+        if (!(senhaD.equals(confirmarD))) {
+            Alert alerta = new Alert(Alert.AlertType.WARNING);
+            alerta.setTitle("senhas não conferem");
+            alerta.setHeaderText(null);
+            alerta.setContentText("as senhas não batem digite a senha e o confirmar senha iguais ");
+            alerta.showAndWait();
+
+            return;
         }
-        else {
-            IO.println("as senhas não conferem");
-        }
+        String senhaHash = BCrypt.hashpw(senhaD, BCrypt.gensalt(12)); // 12 = custo
+        System.out.println("Hash gerado: " + senhaHash);
+        usuario.criar(nomeD,emailD,senhaHash);
     }
     @FXML private TextField estiloField;
 

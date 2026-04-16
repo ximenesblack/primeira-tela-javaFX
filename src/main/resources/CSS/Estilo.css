@@ -7,7 +7,7 @@
 .btn-primario:hover{
     -fx-background-color: #4338ca;
 }
-/* No JavaFX, usamos -fx-prefix */
+/* No JavaFX, usamos -fx-prefix #0f0c0a*/
 .container {
     -fx-background-color:
             linear-gradient(to right, #7f00ff, #f09e11),
